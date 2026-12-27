@@ -10,8 +10,8 @@ services:
       - GOMEMLIMIT=40MiB
       - MIN_PRICE=4000
       - MAX_SEARCH_PRICE=9500
-      - CHECK_INTERVAL_MIN=120
-      - CHECK_INTERVAL_MAX=210
+      - CHECK_INTERVAL_MIN=240
+      - CHECK_INTERVAL_MAX=360
       - HEARTBEAT_MIN=180
       - SEEN_FILE=/app/data/seen_ids.json
       - TG_BOT_TOKEN=[ YOUR_TOKEN ]
