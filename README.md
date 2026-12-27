@@ -41,33 +41,33 @@
 - Прописываем права на исполнение: `chmod +x /usr/bin/avito-watch`
 - Создаем сервис автозапуска:
          
-   cat << 'EOF' > /etc/init.d/avito-watch
-   #!/bin/sh /etc/rc.common
-   
-   START=99
-   STOP=10
-   USE_PROCD=1
-   
-   start_service() {
-       procd_open_instance
-       procd_set_param command /usr/bin/avito-watch
-       procd_set_param env \
-           TZ=MSK-3 \
-           GOMEMLIMIT=32MiB \
-           MIN_PRICE=4000 \
-           MAX_SEARCH_PRICE=9500 \
-           CHECK_INTERVAL_MIN=240 \
-           CHECK_INTERVAL_MAX=360 \
-           HEARTBEAT_MIN=180 \
-           SEEN_FILE=/tmp/avito_seen_ids.json \
-           TG_BOT_TOKEN=[ YOUR_TOKEN ] \
-           TG_CHAT_ID=[ YOUR_ID ]
-       procd_set_param respawn 3600 10 5
-       procd_set_param stdout 1
-       procd_set_param stderr 1
-       procd_close_instance
-   }
-   EOF
-   chmod +x /etc/init.d/avito-watch
+      cat << 'EOF' > /etc/init.d/avito-watch
+      #!/bin/sh /etc/rc.common
+      
+      START=99
+      STOP=10
+      USE_PROCD=1
+      
+      start_service() {
+          procd_open_instance
+          procd_set_param command /usr/bin/avito-watch
+          procd_set_param env \
+              TZ=MSK-3 \
+              GOMEMLIMIT=32MiB \
+              MIN_PRICE=4000 \
+              MAX_SEARCH_PRICE=9500 \
+              CHECK_INTERVAL_MIN=240 \
+              CHECK_INTERVAL_MAX=360 \
+              HEARTBEAT_MIN=180 \
+              SEEN_FILE=/tmp/avito_seen_ids.json \
+              TG_BOT_TOKEN=[ YOUR_TOKEN ] \
+              TG_CHAT_ID=[ YOUR_ID ]
+          procd_set_param respawn 3600 10 5
+          procd_set_param stdout 1
+          procd_set_param stderr 1
+          procd_close_instance
+      }
+      EOF
+      chmod +x /etc/init.d/avito-watch
 
 - 
