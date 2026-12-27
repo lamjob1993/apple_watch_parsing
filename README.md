@@ -37,4 +37,36 @@
 ## Сборка бинаря из исходного кода
 
 - Сверяем вашу архитектуру процессора, правим и запускаем компиляцию: `docker run --rm -v "${PWD}:/src" -w /src golang:alpine sh -c "go mod init avito-watch 2>/dev/null || true; go mod tidy && CGO_ENABLED=0 GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -trimpath -ldflags='-s -w' -o avito-watch-openwrt ."`
-- Заливаем на устройство: `scp -O .\avito-watch-openwrt root@192.168.x.x:/usr/bin/avito-watch`
+- Заливаем бинарь на устройство: `scp -O .\avito-watch-openwrt root@192.168.x.x:/usr/bin/avito-watch`
+- Прописываем права на исполнение: `chmod +x /usr/bin/avito-watch`
+
+"""
+cat << 'EOF' > /etc/init.d/avito-watch
+#!/bin/sh /etc/rc.common
+
+START=99
+STOP=10
+USE_PROCD=1
+
+start_service() {
+    procd_open_instance
+    procd_set_param command /usr/bin/avito-watch
+    procd_set_param env \
+        TZ=MSK-3 \
+        GOMEMLIMIT=32MiB \
+        MIN_PRICE=4000 \
+        MAX_SEARCH_PRICE=9500 \
+        CHECK_INTERVAL_MIN=240 \
+        CHECK_INTERVAL_MAX=360 \
+        HEARTBEAT_MIN=180 \
+        SEEN_FILE=/tmp/avito_seen_ids.json \
+        TG_BOT_TOKEN=9165620902:AAFtyC_CgzicY89pKK5rnu_ffATmj6-XhxI \
+        TG_CHAT_ID=335244407
+    procd_set_param respawn 3600 10 5
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_close_instance
+}
+EOF
+chmod +x /etc/init.d/avito-watch
+"""
