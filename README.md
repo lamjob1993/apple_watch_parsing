@@ -40,7 +40,7 @@
 - Заливаем бинарь на устройство: `scp -O .\avito-watch-openwrt root@192.168.x.x:/usr/bin/avito-watch`
 - Прописываем права на исполнение: `chmod +x /usr/bin/avito-watch`
 
-"""
+```
 cat << 'EOF' > /etc/init.d/avito-watch
 #!/bin/sh /etc/rc.common
 
@@ -69,4 +69,4 @@ start_service() {
 }
 EOF
 chmod +x /etc/init.d/avito-watch
-"""
+```
