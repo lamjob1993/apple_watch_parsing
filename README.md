@@ -34,6 +34,8 @@
 - В CMD ввести команду `docker compose up -d`
 - Поедет билд сборки и должно будет прийти первое сообщение в вашего бота 
 
+---
+
 ## Сборка бинаря из исходного кода
 
 - Сверяем вашу архитектуру процессора, правим и запускаем компиляцию: `docker run --rm -v "${PWD}:/src" -w /src golang:alpine sh -c "go mod init avito-watch 2>/dev/null || true; go mod tidy && CGO_ENABLED=0 GOOS=linux GOARCH=mipsle GOMIPS=softfloat go build -trimpath -ldflags='-s -w' -o avito-watch-openwrt ."`
@@ -70,4 +72,6 @@
       EOF
       chmod +x /etc/init.d/avito-watch
 
-- 
+- Автозапуск: `/etc/init.d/avito-watch enable`
+- Запуск сервиса: `/etc/init.d/avito-watch start`
+- Смотрим логи в реальном времени: `logread -e avito-watch -f`
