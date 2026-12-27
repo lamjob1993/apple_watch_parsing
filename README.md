@@ -27,9 +27,9 @@
 
  - Создать папку с проектом и спуллить в нее данные (Windows/Linux/WSL/Mac)
  - Запустить Docker Desktop или Docker CLI
- - Войти в директорию 'avito-watch'
+ - Войти в директорию `avito-watch`
  - Пробить креды в 'docker-compose.yml':
-    - TG_BOT_TOKEN=[ YOUR_TOKEN ]
-    - TG_CHAT_ID=[ YOUR_ID ]
- - В CMD ввести команду 'docker compose up -d'
+    - `TG_BOT_TOKEN=[ YOUR_TOKEN ]`
+    - `TG_CHAT_ID=[ YOUR_ID ]`
+ - В CMD ввести команду `docker compose up -d`
  - Поедет билд сборки и должно будет прийти первое сообщение в вашего бота 
