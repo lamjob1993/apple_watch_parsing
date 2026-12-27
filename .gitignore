@@ -1,0 +1,12 @@
+# Бинарники
+avito-watch-openwrt
+/avito-watch/avito-watch
+*.exe
+
+# Локальные данные и дампы
+data/
+debug.html
+seen_ids.json
+
+# Секреты (если вынесешь токены в .env)
+.env
