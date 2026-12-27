@@ -1,0 +1,21 @@
+services:
+  avito-watch:
+    build: .
+    container_name: avito-watch
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Europe/Moscow
+      - GOMEMLIMIT=40MiB
+      - MIN_PRICE=4000
+      - MAX_SEARCH_PRICE=9500
+      - CHECK_INTERVAL_MIN=120
+      - CHECK_INTERVAL_MAX=210
+      - HEARTBEAT_MIN=180
+      - SEEN_FILE=/app/data/seen_ids.json
+      - TG_BOT_TOKEN=[ YOUR_TOKEN ]
+      - TG_CHAT_ID=[ YOUR_ID ]
+      - AVITO_COOKIE=
+      - PROXY=
+    mem_limit: 64m
